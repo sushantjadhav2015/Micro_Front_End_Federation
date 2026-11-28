@@ -1,0 +1,33 @@
+<main>
+  <header>
+    <p class="eyebrow">PRODUCT</p>
+    <h1>Your order</h1>
+  </header>
+
+  <section class="order" aria-labelledby="product-name">
+    <img
+      src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=640&q=80"
+      alt="Over-ear headphones on a yellow background"
+      width="320"
+      height="240"
+    />
+    <div class="details">
+      <p class="status">In stock</p>
+      <h2 id="product-name">Studio headphones</h2>
+      <p>{{ unitPrice | currency }} each</p>
+      <lib-quantity-input label="Quantity" [(value)]="quantity" [min]="1" [max]="10" />
+    </div>
+  </section>
+
+  <footer>
+    <div class="summary" aria-live="polite">
+      <span>Order total</span>
+      <strong>{{ total() | currency }}</strong>
+    </div>
+    <button type="button" (click)="quantity.set(1)" [disabled]="quantity() === 1">
+      Reset quantity
+    </button>
+  </footer>
+</main>
+
+<router-outlet />

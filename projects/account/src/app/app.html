@@ -1,0 +1,27 @@
+<main>
+  <header>
+    <p class="eyebrow">ACCOUNT</p>
+    <h1>Team subscription</h1>
+  </header>
+
+  <section aria-labelledby="plan-name">
+    <div class="plan">
+      <div>
+        <p class="status">Monthly plan</p>
+        <h2 id="plan-name">Team workspace</h2>
+      </div>
+      <p>{{ seatPrice | currency }} / seat / month</p>
+    </div>
+    <lib-quantity-input label="Team seats" [(value)]="seats" [min]="1" [max]="25" />
+  </section>
+
+  <footer>
+    <div class="summary" aria-live="polite">
+      <span>Monthly total</span>
+      <strong>{{ monthlyTotal() | currency }}</strong>
+    </div>
+    <button type="button" (click)="seats.set(3)" [disabled]="seats() === 3">Reset seats</button>
+  </footer>
+</main>
+
+<router-outlet />
