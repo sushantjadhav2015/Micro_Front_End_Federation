@@ -1,59 +1,52 @@
-# Mfe
+# Angular Micro Frontend Architecture Setup
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Below is a step-by-step guide and reference for the commands used to set up an Angular Micro Frontend architecture using Module Federation.
 
-## Development server
-
-To start a local development server, run:
+## 1. Create Angular Workspace
 
 ```bash
-ng serve
+npx @angular/cli@22 new mfe --create-application=false --package-manager=npm
+cd mfe
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 2. Generate Applications
 
 ```bash
-ng generate component component-name
+# Shell Host Application
+npx ng generate application shell --routing --style=scss --skip-tests
+
+# Remote Applications
+npx ng generate application product --routing --style=scss --skip-tests
+npx ng generate application account --routing --style=scss --skip-tests
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 3. Install Federation Package
 
 ```bash
-ng generate --help
+npm install @angular-architects/module-federation@22
 ```
 
-## Building
-
-To build the project run:
+## 4. Configure Module Federation
 
 ```bash
-ng build
+# Host Configuration
+npx ng add @angular-architects/module-federation@22 --project shell --type host --port 4200 --stack module-federation-webpack
+
+# Remote Configurations
+npx ng add @angular-architects/module-federation@22 --project product --type remote --port 4201 --stack module-federation-webpack
+npx ng add @angular-architects/module-federation@22 --project account --type remote --port 4202 --stack module-federation-webpack
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 5. Optional Shared Library
 
 ```bash
-ng test
+npx ng generate library shared-ui
+npx ng build shared-ui
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## 6. Start Applications
 
 ```bash
-ng e2e
+npm run run:all
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
